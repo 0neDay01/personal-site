@@ -2,3 +2,89 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8"> 
+	<meta name="viewport" content="width=devie-width, initial-scale=1.0">
+	<title>Personal Website 0ne - Cedric D.</title>
+	<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+	<!-- Canvas for animated background -->
+	<canvas id="background-canvas"></canvas>
+
+	<!-- Custom cursor -->
+	<div class="custom-cursor">
+		<div class="cursor-dot"></div>
+		<div class="cursor-circle"></div>
+	</div>
+
+	<main class="content">
+		<section id="hero">
+			<h1>Hello and welcome on my personal webspace</h1>
+			<p>This place is to publish and document personal achievements and projects to be reviewed online</p>
+
+			<!-- Terminal-nerdy-style animation lol -->
+			 <div class="terminal-prompt">
+				<span class="prompt-symbol"></span>
+				<span class="typing-text"></span>
+			 </div>
+		</section>
+		
+		<!-- about me (still in research for interesting facts ^^) -->
+		<section id="about">
+			<h2>about me</h2>
+			<div class="about-content">
+				<p>Welcomde to my digital corner.</p>
+
+				<!-- whatever skill I will add here in future -->
+				<div class="skills-grid">
+					<span class="skill-tag">WEBSITE</span>
+					<span class="skill-tag">LINUX</span>
+					<span class="skill-tag">BLUE TEAM</span>
+					<span class="skill-tag">RED TEAM</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- my projects -->
+		<section id="projects">
+			<h2>my projects</h2>
+			<div class="projects-grid">
+
+				<!-- project card 1 -->
+				<div class="project-card">
+					<h3>portfolio website</h3>
+					<p>the website you're currently on</p>
+					<div class="tech-stack">
+						<span>HTML</span>
+						<span>CSS</span>
+						<span>JS</span>
+						<span>Py</span>
+					</div>
+				</div>
+
+				<!-- project card 2 -->
+				<div class="project-card">
+					<h3>Docker Lab</h3>
+					<p>in progress</p>
+					<div class="tech-stack">
+						<span>Proxmox</span>
+						<span>Docker</span>
+						<span>Linux</span>
+					</div>
+				</div>
+
+			</div>
+		</section>
+
+		<!-- contact me, please -->
+		<section id="contact">
+			<h2>contact me</h2>
+			<div class="contact-links">
+				<a href="https://www.linkedin.com/in/cedricdeutschbein/">LinkedIn</a>
+			</div>
+		</section>
+
+	</main>
+	<script src="scripts/main.js"></script>
+</body>
+</html>
