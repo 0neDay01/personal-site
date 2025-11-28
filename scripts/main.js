@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Portfolio loaded successfully!')
     initCustomCursor();
+    initTerminalTyping();
 });
 
 // Custom Cursor
@@ -28,8 +29,8 @@ function initCustomCursor() {
 
     // Animate cursor
     function animateCursor() {
-        cursorX += (mouseX - mouseX) * 0.1; // 0.1 smoothness (lower = smoother)
-        cursorY += (mouseY - mouseY) * 0.1;
+        cursorX += (mouseX - cursorX) * 0.1; // 0.1 smoothness (lower = smoother)
+        cursorY += (mouseY - cursorY) * 0.1;
         cursor.style.left = cursorX + 'px';
         cursor.style.top = cursorY + 'px';
         requestAnimationFrame(animateCursor);
@@ -40,7 +41,7 @@ function initCustomCursor() {
     
     interactiveElements.forEach(element => {
         element.addEventListener('mouseenter', () => {
-            cursorCircle.style.transfrom = 'scale(1.8)';
+            cursorCircle.style.transform = 'scale(1.8)';
             cursorCircle.style.borderColor = '#ffff00';
             cursorCircle.style.background = 'rgba(255, 255, 0, 0.1)'; //hexa doesn't support transparency 
         });
@@ -52,4 +53,70 @@ function initCustomCursor() {
         });
     });
     console.log('Custom cursor initialized successfully!');
+    }
+
+    // Addind terminal typing
+    function initTerminalTyping() {
+        const facts = [
+            "Linux enthusiast",
+            "TryHackMe pioneer",
+            "Docker container wizard",
+            "Proxmox lab builder",
+            "Cybersecurity student",
+            "Open source contributor",
+            "Terminal power user",
+            "Red team apprentice",
+            "Blue team defender",
+            "Self-taught developer"
+        ]
+
+        const promptSymbol = document.querySelector('.prompt-symbol');
+        const typingText = document.querySelector('.typing-text');
+        
+        if (!promptSymbol || !typingText) {
+            console.error('Terminal elements not found');
+            return;
+        }
+    
+        // Set the prompt symbol
+        promptSymbol.textContent = '> ';
+    
+        let currentFactIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+    
+        function type() {
+            const currentFact = facts[currentFactIndex];
+            
+            // Deleting characters
+            if (isDeleting) {                
+                typingText.textContent = currentFact.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50; 
+
+            // Typing characters
+            } else {
+                typingText.textContent = currentFact.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+    
+            // When word is complete
+            if (!isDeleting && charIndex === currentFact.length) {
+                typingSpeed = 2000; // Pause at end
+                isDeleting = true;
+            }
+            
+            // When word is deleted
+            if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                currentFactIndex = (currentFactIndex + 1) % facts.length;
+                typingSpeed = 500;
+            }
+            setTimeout(type, typingSpeed);
+        }
+        
+        // Start typing after a short delay
+        setTimeout(type, 1000);
     }
